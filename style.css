@@ -415,28 +415,25 @@ strong { color: var(--text-primary); font-weight: 600; }
   height: 120px;
   margin: 0 auto 28px;
 }
-.avatar-initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.avatar-img {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-teal) 100%);
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--bg-primary);
-  letter-spacing: -0.03em;
-  box-shadow: 0 0 0 4px var(--bg-primary), 0 0 0 6px var(--border-default);
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  position: relative;
+  z-index: 1;
 }
 .avatar-ring {
   position: absolute;
-  inset: -8px;
+  inset: -6px;
   border-radius: 50%;
-  border: 2px solid transparent;
-  background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+  border: 3px solid transparent;
+  background: linear-gradient(white, white) padding-box,
               linear-gradient(135deg, var(--accent-blue), var(--accent-teal)) border-box;
   animation: spin-ring 8s linear infinite;
+  z-index: 0;
 }
 /* Remove the spinning dot by using a cleaner ring */
 .avatar-ring::after {
@@ -592,16 +589,17 @@ strong { color: var(--text-primary); font-weight: 600; }
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(88,166,255,0.15), rgba(100,255,218,0.15));
-  border: 2px solid var(--border-default);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.8rem;
-  font-weight: 800;
-  color: var(--accent-blue);
-  letter-spacing: -0.04em;
+  border: 3px solid var(--border-default);
+  overflow: hidden;
   transition: transform var(--transition-base), box-shadow var(--transition-base);
+  flex-shrink: 0;
+}
+.about-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 .about-avatar:hover {
   transform: translateY(-4px);
@@ -1100,6 +1098,43 @@ strong { color: var(--text-primary); font-weight: 600; }
   gap: 4px;
 }
 
+.edu-date {
+  font-size: 0.82rem;
+  color: var(--accent-teal);
+  margin-top: 8px;
+  font-family: var(--font-mono);
+}
+
+/* Open to Work badge */
+.open-to-work-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  color: var(--accent-teal);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+  animation: hero-fade-in 0.8s ease both;
+}
+
+.otw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
 /* =============================================================
    CONTACT
    ============================================================= */
@@ -1244,7 +1279,6 @@ strong { color: var(--text-primary); font-weight: 600; }
   .about-avatar {
     width: 120px;
     height: 120px;
-    font-size: 2rem;
   }
   .about-links-col {
     flex: 1;
@@ -1364,8 +1398,8 @@ strong { color: var(--text-primary); font-weight: 600; }
     width: 96px;
     height: 96px;
   }
-  .avatar-initials {
-    font-size: 1.6rem;
+  .avatar-img {
+    object-position: center top;
   }
   .section-title {
     font-size: 1.7rem;
